@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3>Devices</h3>
+
+<form action="{{ url_for('add_device') }}" method="post" class="mb-3 row g-2">
+  <div class="col-auto">
+    <input name="name" placeholder="Device name" class="form-control" required>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary">Add Device</button>
+  </div>
+</form>
+
+<table class="table">
+  <thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for d in devices %}
+    <tr>
+      <td>{{ d['id'] }}</td>
+      <td>{{ d['name'] }}</td>
+      <td>{{ 'ON' if d['status'] else 'OFF' }}</td>
+      <td>
+        <form action="{{ url_for('toggle_device') }}" method="post" style="display:inline;">
+          <input type="hidden" name="device_id" value="{{ d['id'] }}">
+          <button class="btn btn-sm btn-secondary">Toggle</button>
+        </form>
+        <a class="btn btn-sm btn-info" href="{{ url_for('dashboard') }}?device_id={{ d['id'] }}">Open Dashboard</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
